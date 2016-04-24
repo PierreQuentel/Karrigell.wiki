@@ -1,26 +1,20 @@
-#summary How to get started with Karrigell
-#labels Featured
-#sidebar TableOfContents
-
 = Installation =
 
-Download the package from the [http://code.google.com/p/karrigell/downloads/list downloads] page
-
-Unpack it in some directory, then open a console window and in this directory, run <code>python setup.py install</code>
+Clone the GIT repository, then open a console window and run <code>python setup.py install</code>
 
 To test that everything works, go to the subdirectory <font color="#106010" face="courier">www</font> and run <code>python server.py</code>
 
 This will start the built-in server on port 80. If you want another port, edit <font color="#106010" face="courier">server.py</font> and change the last line
 
-{{{
+```python
 Karrigell.run(apps=[MyApp])
-}}}
+```
 
 to 
 
-{{{
+```python
 Karrigell.run(apps=[MyApp],port=8000)
-}}}
+```
 
 The server supports IPv6. To specify it, set the option <font color="#333388" size="2"><b>address_family</b></font> to <font color="#333388" size="2"><b>socket.AF_INET6</b></font>
 
