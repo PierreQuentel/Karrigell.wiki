@@ -12,7 +12,7 @@ The package also includes
 * [Getting Started](GettingStarted)
 * [Tutorial](Tutorial)
 * Reference
-  * [ScriptsNamespace Scripts namespace]
+  * [Scripts namespace](ScriptsNamespace)
   * [ApplicationSettings Application settings]
   * [PassingParameters Passing parameters to a script]
   * [ImportModule Importing a module]
