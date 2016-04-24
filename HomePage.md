@@ -1,31 +1,26 @@
-#summary Tutorial - building the home page
-#sidebar TableOfContents
-
-<wiki:toc max_depth="3" />
-
-= Home page =
+##Home page
 
 For the moment we'll ignore the CDs and begin writing the home page
 
-Create a new folder <font color="#106010" face="courier">mycds</font> in your Karrigell distribution, under the folder <font color="#106010" face="courier">www</font>. With your favorite text editor, save this text in a file called <font color="#106010" face="courier">index.py</font>
+Create a new folder _mycds_ in your Karrigell distribution, under the folder _www_. With your favorite text editor, save this text in a file called _index.py_
 ```python
 def index():
     return "<h1>My CD collection</h1>"
 ```
 In your browser enter _http://localhost/mycds/index.py/index_
 
-Karrigell maps urls to functions in Python scripts : here, _index.py/index_ means that the function <font color="#333388" size="2"><b>index()</b></font> will send the data back to the browser
+Karrigell maps urls to functions in Python scripts : here, _index.py/index_ means that the function `index` will send the data back to the browser.
 
 In fact
 
-  * if you don't specify a function name, the <font color="#333388" size="2"><b>index()</b></font> function in the script will be run, so you could have asked _localhost/mycds/index.py_
-  * and if you don't even specify a script name in a folder, the script <font color="#106010" face="courier">index.py</font> will be run. So all you have to type really is _localhost/mycds_
+  * if you don't specify a function name, the `index()` function in the script will be run, so you could have asked _localhost/mycds/index.py_
+  * and if you don't even specify a script name in a folder, the function `index()` in script _index.py_ will be run. So all you have to type really is _localhost/mycds_
 
 Notice the <tt>return</tt> statement in the <font color="#333388" size="2"><b>index()</b></font> function. Karrigell sends the result of the function to the browser (more precisely, the string representation of the result) ; by default, this content is supposed to be HTML code
 
-= HTMLTags =
+##HTMLTags
 
-Functions can return raw HTML strings, but Karrigell has a more elegant way of generating HTML. Rewrite the content of <font color="#106010" face="courier">index.py</font> with :
+Functions can return raw HTML strings, but Karrigell has a more elegant way of generating HTML. Rewrite the content of _index.py_ with :
 
 ```python
 def index():
