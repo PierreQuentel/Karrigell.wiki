@@ -74,19 +74,18 @@ Examples
 </tr>
 <tr>
 <td align="top">
-```python
+<pre>
 sel = SELECT(name="foo").from_list(["one","two"])
 sel.select(value=0)
-```
+</pre>
 </td>
 <td align="top">
-```python
+<pre>
 <SELECT name="foo">
 <OPTION value="0" SELECTED>one
 <OPTION value="1">two
 </SELECT>
-```
-</td>
+</pre></td>
 </tr>
 <tr>
 <td>
