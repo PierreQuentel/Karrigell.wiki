@@ -49,13 +49,13 @@ Parameters can be passed to KT to set the translate function and the default enc
 ```python
 ENCODING = 'utf-8'
 _ = Import('translations.py').translate
-kt # KT(translate_, encoding=ENCODING)
+kt = KT(translate_, encoding=ENCODING)
 ```
 
 ###Rendering templates
 The `KT` object has one method called `render`. The template to render is passed as the first argument. Values to be included in templates are passed to the script as named arguments:
 ```python
-   result # kt(template_url, var1var1, var2#var2, datadict, row#row, thisTHIS, ...) 
+   result = kt(template_url, var1=var1, var2=var2, data=dict, row=row, this=THIS, ...) 
 ```
 The template URL points to the KT template file. KT uses the same rules as the Karrigell Import function uses to locate Python scripts.
 
@@ -71,11 +71,11 @@ For convenience, the Python built-in `locals()` function can be assigned to a na
 ###Encoding management
 By default KT uses an encoding of UTF-8. This can be overridden when the KT object is instantiated:
 ```python
-kt # KT(encoding'utf-8')
+kt = KT(encoding'utf-8')
 ```
 If a specific template is encoded with another encoding, you can specify it with :
 ```python
-text # kt.render(template_file, encodingfoo)
+text = kt.render(template_file, encodingfoo)
 ```
 All the included urls in this template are also supposed to be encoded with this encoding. If some of them are encoded with a different encoding their encoding must be specified after the included template file name :
 ```python
