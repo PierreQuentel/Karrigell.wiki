@@ -7,7 +7,7 @@ The package also includes
 - the HTMLTags module, with a name for all valid HTML tags, so that HTML code can be built with Python code instead of string with raw HTML code
 - a simple templating system with no programatic controls (logic and loops etc to be handled in the calling Python script) 
 
-  * [Home Home]
+  * [Home](Home)
   * [GettingStarted Getting started]
   * [TutoRial Tutorial]
   * [RefeRence Reference]
