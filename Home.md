@@ -24,7 +24,7 @@ The package also includes
   * [Running with Apache - CGI mode](CgiMode)
   * [Running with Apache - WSGI mode](WsgiMode)
   * [Built-in web server options](BuiltinServer)
-* [HowTos HOWTOs]
+* HOWTOs
   * [Pronounce Karrigell](PronounceKarrigell)
   * [Run the "Hello World" script](RunHelloWorld)
   * [Upload files](UploadFiles)
