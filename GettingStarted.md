@@ -1,10 +1,10 @@
 ##Installation
 
-Download the project [ZIP file](https://github.com/PierreQuentel/Karrigell/archive/master.zip), unpack it and in directory `trunk` run <code>python setup.py install</code>
+Download the project [ZIP file](https://github.com/PierreQuentel/Karrigell/archive/master.zip), unpack it and in directory _trunk_ run <code>python setup.py install</code>
 
-To test that everything works, go to the subdirectory <font color="#106010" face="courier">www</font> and run <code>python server.py</code>
+To test that everything works, go to the subdirectory _www_ and run <code>python server.py</code>
 
-This will start the built-in server on port 80. If you want another port, edit <font color="#106010" face="courier">server.py</font> and change the last line
+This will start the built-in server on port 80. If you want another port, edit _server.py_ and change the last line
 
 ```python
 Karrigell.run(apps=[MyApp])
