@@ -20,7 +20,7 @@ Karrigell provides 3 classes, in the module _sessions.py_ of the Karrigell distr
 
 ##SQLiteSessionStorage
 
- ###SQLiteSessionStorage(_path_)
+###SQLiteSessionStorage(_path_)
  _path_ is the path of the SQLite database in the file system.
 
  With this class, the session object is serialized with the __pickle__ module, and written in a SQLite database. Each record in this database is identified by a session identifier, stored as a cookie on the user's browser.
@@ -33,7 +33,7 @@ Karrigell provides 3 classes, in the module _sessions.py_ of the Karrigell distr
 
 ##FileSessionStorage
 
- ###FileSessionStorage(_session_dir_)
+###FileSessionStorage(_session_dir_)
  _session_dir_ is the directory where session files will be stored.
 
  Stores the serialized session object in a file, one per user. As for SQLite, only built-in Python types can be stored in the session object.
@@ -48,5 +48,5 @@ If you want to create a custom session storage class, it must define two methods
  * `save(`_handler_`)`
  This method takes the instance of `Karrigell.RequestHandler` and specifies how the session object should be stored. The session object is the attribute `session_object` of the parameter _handler_
 
- * `get(`_session`_`id_`)`
+ * `get(`_session_id_`)`
  This method takes the session identifier and returns the matching session object
