@@ -27,15 +27,15 @@ def index():
     return H1("My CD collection")
 ```
 
-The name <tt>H1</tt> matches the HTMLTags class H1 ; all valid HTML tags (including HTML5) have their name available in Python scripts (in uppercase letters)
+The name <tt>H1</tt> matches the HTMLTags class H1 ; all valid HTML tags (including HTML5) have their name available in Python scripts, in uppercase letters.
 
-In the example the class H1 is instanciated with "My CD collection" as the first argument. The string representation of this instance is the matching HTML code
+In the example the class H1 is instanciated with "My CD collection" as the first argument. The string representation of this instance is the matching HTML code.
 
-Although you can write applications without using these names, it will make your code much cleaner and easier to review than with raw HTML strings
+Although you can write applications without using these names, it will make your code much cleaner and easier to review than with raw HTML strings.
 
-= Adding a page counter =
+##Adding a page counter
 
-The page counter will print the number of times that the page has been seen. We'll use a file, <font color="#106010" face="courier">counter.txt</font>, to store the number of visits and increment it for each visit
+The page counter will print the number of times that the page has been seen. We'll use a file, _counter.txt_, to store the number of visits and increment it for each visit.
 
 ```python
 def index():
@@ -52,19 +52,19 @@ def index():
     body += "%s visits" %visits
     return body
 ```
-Each time the page is reloaded, you will see the number of visits incremented by 1
+Each time the page is reloaded, you will see the number of visits incremented by 1.
 
-Notice that the file is opened by the usual <tt>open()</tt> function. The current directory is the one where the server script stands ; so you will see that the file <font color="#106010" face="courier">counter.txt</font> is located in the directory <font color="#106010" face="courier">www</font>, _not_ in the subdirectory <font color="#106010" face="courier">mycds</font>
+Notice that the file is opened by the usual <tt>open()</tt> function. The current directory is the one where the server script stands ; so you will see that the file _counter.txt_ is located in the directory _www_, __not__ in the subdirectory _mycds_.
 
-= A better page counter =
+##A better page counter
 
-A page counter should not increment if the same user repeatedly reloads the same page. This requires a way to identify the browser which is sending the request. For this task, web programming provides session management, and Karrigell has a very simple implementation of this concept
+A page counter should not increment if the same user repeatedly reloads the same page. This requires a way to identify the browser which is sending the request. For this task, web programming provides session management, and Karrigell has a very simple implementation of this concept.
 
-Use the built-in <font color="#333388" size="2"><b>Session()</b></font> function
+Use the built-in function _`Session()`_.
 
-Karrigell scripts are run in a namespace prepared by the framework : among the names available in scripts, you have this <font color="#333388" size="2"><b>Session()</b></font> function, which returns an object specific to each individual client (it uses cookies). This object is an ordinary Python dictionary, to which you can set key/value pairs
+Karrigell scripts are run in a namespace prepared by the framework : among the names available in scripts, you have this _`Session()`_ function, which returns an object specific to each individual client (it uses cookies). This object is an ordinary Python dictionary, to which you can set key/value pairs.
 
-Here, for a new client, we will create a key _user_ for the session object. If a client requests the home page and his session object already has this key, the counter will not be incremented
+Here, for a new client, we will create a key _user_ for the session object. If a client requests the home page and his session object already has this key, the counter will not be incremented.
 ```python
 def index():
     body = H1("My CD collection")
@@ -82,9 +82,9 @@ def index():
     body += "%s visits" %visits
     return body
 ```
-= Importing scripts =
+##Importing scripts
 
-This page counter could be used in other parts of the application, so it's better to put it in a separate file : save this part of the script in <font color="#106010" face="courier">counter.py</font>
+This page counter could be used in other parts of the application, so it's better to put it in a separate file : save this part of the script in __counter.py__
 ```python
 def nb_visits():
     try:
@@ -94,13 +94,12 @@ def nb_visits():
         visits = 0
     if not hasattr(Session(),"user"):
         visits += 1
-        out = open('counter.txt','w')
-        out.write(str(visits))
-        out.close()
+        with open('counter.txt','w') as out:
+            out.write(str(visits))
         Session().user = None   # create attribute user
     return visits
 ```
-To use this script in the home page, change the script <font color="#106010" face="courier">index.py</font> to this :
+To use this script in the home page, change the script _index.py_ to this :
 ```python
 counter = Import('counter.py')
 
@@ -109,11 +108,11 @@ def index():
     body += counter.nb_visits()+" visits"
     return body
 ```
-<font color="#333388" size="2"><b>Import()</b></font> is another Karrigell built-in function : it takes a script url as argument, and returns an object that behaves exactly like an imported module
+_`Import()`_ is another Karrigell built-in function : it takes a script url as argument, and returns an object that behaves exactly like an imported module.
 
-So, you may wonder, why not use the usual Python keyword <tt>import</tt> ? This is because of the mechanism used by the Python interpreter to find a module by its name : it searches a module of this name in a list of directories, and in a multi threaded environment such as a web server, there is no reliable way of being sure that the directory of a Karrigell script is inside this list
+So, you may wonder, why not use the usual Python keyword `import` ? This is because of the mechanism used by the Python interpreter to find a module by its name : it searches a module of this name in a list of directories, and in a multi threaded environment such as a web server, there is no reliable way of being sure that the directory of a Karrigell script is inside this list
 
-= Logging in/out =
+##Logging in/out
 
 Let's add a link for users to log in to the application
 ```python
@@ -130,7 +129,7 @@ To create the HTML anchor, we use the HTMLTags class A, with the text as first a
 <a href="login">Login</a>
 ```
 
-The _href_ attribute, "login", is a relative url to the base url, _host/mycds/index.py/index_, so it resolves to _host/mycds/index.py/login_, meaning that the link will invoke the execution of the function <font color="#333388" size="2"><b>login()</b></font> in the script <font color="#106010" face="courier">index.py</font>
+The _href_ attribute, "login", is a relative url to the base url, _host/mycds/index.py/index_, so it resolves to _host/mycds/index.py/login_, meaning that the link will invoke the execution of the function _`login()`_ in the script _index.py_
 
 This function will generate an HTML form asking the user's login and password, and submitting these values to an authentication test
 ```python
@@ -143,15 +142,15 @@ def login():
     body += form
     return body
 ```
-Note how the form is built : first the instance of FORM is created, with the attributes `action` and `method`. Then, the form fields are added using the operator `<=`. Of course it has nothing to do with "lesser or equal" : think of it as a left arrow, meaning "add child" to the tree node
+Note how the form is built : first the instance of FORM is created, with the attributes `action` and `method`. Then, the form fields are added using the operator `<=`. Of course it has nothing to do with "lesser or equal" : think of it as a left arrow, meaning "add child" to the tree node.
 
 Also note that
   * you can freely add tag objects and strings
   * for attributes that have the same name as a Python keyword, such as `type` or `class`, you must capitalize the attribute name to avoid syntax errors
 
-The attribute "action" for the form is `check_login`. Again, this means that the function <font color="#333388" size="2"><b>check_login()</b></font> in <font color="#106010" face="courier">index.py</font> will be run
+The attribute "action" for the form is `check_login`. Again, this means that the function _`check_login()`_ in _index.py_ will be run.
 
-Unlike <font color="#333388" size="2"><b>index()</b></font> and <font color="#333388" size="2"><b>login()</b></font>, this function will take arguments : the submitted login and password. The arguments must be called like the names used in the input fields of the form : `login` and `passwd`. For the moment we'll use a very simple test to see if the user is allowed to log in
+Unlike _`index()`_ and _`login()`_, this function will take arguments : the submitted login and password. The arguments must be called like the names used in the input fields of the form : `login` and `passwd`. For the moment we'll use a very simple test to see if the user is allowed to log in
 ```python
 def check_login(login,passwd):
     if login=="john" and passwd=="doe":
@@ -160,11 +159,11 @@ def check_login(login,passwd):
     else:
         return "try again"
 ```
-Inside this function, if the test succeeds, the attribute user of the session object is set to the user's login
+Inside this function, if the test succeeds, the attribute user of the session object is set to the user's login.
 
-For the moment, all we have is the result of the test. After the test, we should be automatically sent back to the home page. The HTTP protocol provides a redirection feature, and Karrigell implementation is once again very straightforward : a built-in exception called HTTP_REDIRECTION
+For the moment, all we have is the result of the test. After the test, we should be automatically sent back to the home page. The HTTP protocol provides a redirection feature, and Karrigell implementation is once again very straightforward : a built-in exception called `HTTP_REDIRECTION`.
 
-Change the function <font color="#333388" size="2"><b>check_login()</b></font> like this :
+Change the function _`check_login()`_ like this :
 ```python
 def check_login(login,passwd):
     if login=="john" and passwd=="doe":
@@ -173,7 +172,7 @@ def check_login(login,passwd):
     else:
         return "try again"
 ```
-This means that after the function is run, if the user is authenticated, the browser redirects to the specified url, here the one that matches the function <font color="#333388" size="2"><b>index()</b></font> in the script
+This means that after the function is run, if the user is authenticated, the browser redirects to the specified url, here the one that matches the function _`index()`_ in the script.
 
 We can now change the home page to welcome the authenticated user with his name, and allow him to logout :
 ```python
@@ -188,7 +187,7 @@ def index():
     body += BR()+'%s visits' %counter.nb_visits()
     return body
 ```
-The <font color="#333388" size="2"><b>logout()</b></font> function will only remove the key _user_ from the session object and redirect to the home page :
+The _`logout()`_ function will only remove the key _user_ from the session object and redirect to the home page :
 ```python
 def logout():
     del Session()["user"]
