@@ -10,11 +10,11 @@ HTMLTags defines a class for each valid HTML tag (including HTML5), in uppercase
 
 These classes are initiated with a value, and optional keyword arguments :
 
-<code>DIV(content,key1#value1,key2value2...)</code>
+<code>DIV(content, key1=value1, key2=value2, ...)</code>
 
 The _`str()`_ method of these classes returns the HTML code matching the tag name and arguments. For HTML attributes without arguments, such as the MULTIPLE argument of SELECT tags, the constructor must be called with the value `True` :
 
-<code>SELECT(name#"foo",multipleTrue)</code>
+<code>SELECT(name="foo", multiple=True)</code>
 
 # Nesting tags 
 
@@ -30,7 +30,7 @@ print(head)
 Tags support addition :
 
 ```python
-line # TD("email")+TD(INPUT(name"email"))
+line = TD("email")+TD(INPUT(name"email"))
 print(line)
 >>> <TD>email</TD><TD><INPUT name="email"></TD>
 ```
@@ -60,12 +60,11 @@ body <= table
 
 This tag has additional methods to build it from a list, and to select  options
 
-###from_list(_items,`[`use_content`]`_)
-Builds the OPTION tags inside the SELECT tag, using the list _items_. Each option matches an element in the list. If _use`_`content_ is set to True, the option value for the n-th item is set to items`[n`] ; if set to False (default), it is set to n. The method returns the SELECT tag itself
+###from_list(_items, [use_content]_)
+Builds the OPTION tags inside the SELECT tag, using the list _items_. Each option matches an element in the list. If _use_content_ is set to True, the option value for the n-th item is set to items[n] ; if set to `False` (default), it is set to n. The method returns the SELECT tag itself.
 
-###select(_value=v_arg,content=c_arg_)
-Select the options with the specified value or content
-If v_arg is a list, select the options whose value is in the list. Same thing if content is a list
+###select(_value=v_arg, content=c_arg_)
+Select the options with the specified value or content. If v_arg is a list, select the options whose value is in the list. Same thing if content is a list.
 
 Examples
 <table>
