@@ -198,8 +198,8 @@ def logout():
 The programming style used by Karrigell is based on namespace : in the scripts, instead of importing modules or using environment variables, a number of built-in names are available for the most common tasks. So far we have covered 
 
   * the names for the HTML tags
-  * session management with the built-in name <font color="#333388" size="2"><b>Session()</b></font>
-  * HTTP redirection with the built-in exception HTTP_REDIRECTION
+  * session management with the built-in name _`Session()`_
+  * HTTP redirection with the built-in exception `HTTP_REDIRECTION`
 
 This makes programming with Karrigell extremely straightforward, thus easy to code and to maintain
 
