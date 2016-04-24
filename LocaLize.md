@@ -17,7 +17,7 @@ it will be translated if the translations file has a translation for _myString_ 
 
 The translations file is a configuration file, under the format supported by the __configparser__ module. Its format is very simple :
 <pre>
-  `[`myString]
+  [myString]
   fr=Ceci est une chaîne à traduire
   default=This is a string to translate
 </pre>
@@ -27,10 +27,10 @@ The translation script finds that the configuration file has a section  `[myStri
 A default language can be specified in the configuration file. For example, a configuration file containing this text would set _en_ as the default language. If there is no translation for the browser language then the definition for _en_ is used:
 
 <pre>
-  `[`__default__]
+  [__default__]
   default_language=en
   
-  `[`myString]
+  [myString]
   fr=Ceci est une chaîne à traduire
   en=This is a string to translate
 </pre>
