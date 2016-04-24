@@ -26,7 +26,6 @@ The package also includes
   * [Built-in web server options](BuiltinServer)
 * [HowTos HOWTOs]
   * [Pronounce Karrigell](PronounceKarrigell)
-  * [Install the package](InstallIt)
   * [Run the "Hello World" script](RunHelloWorld)
   * [Upload files](UploadFiles)
   * [Manage encoding](ManageEncoding)
