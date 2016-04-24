@@ -65,7 +65,7 @@ The data passed in the query string or request body is passed as arguments to th
 ###Import()
  For modules in the Python distribution, or installed in the site-package folder, you can safely use the built-in statement "import". But for user-defined modules, this is not possible because of the way the import statement works : it is not reliable in a multi-user, multi-threaded environment
 
- The function _`Import(_url_)`_ finds the Python module identified by the url (if it is a relative url, it is resolved relatively to the script url), runs it in the script namespace, and returns an object representing the imported module
+ The function _`Import(url)`_ finds the Python module identified by the url (if it is a relative url, it is resolved relatively to the script url), runs it in the script namespace, and returns an object representing the imported module
 
  The equivalent of the built-in "import foo" is :
 
