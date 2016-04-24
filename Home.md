@@ -13,10 +13,10 @@ The package also includes
 * [Tutorial](Tutorial)
 * Reference
   * [Scripts namespace](ScriptsNamespace)
-  * [ApplicationSettings Application settings]
-  * [PassingParameters Passing parameters to a script]
-  * [ImportModule Importing a module]
-  * [SessionManagement Session management]
+  * [Application settings](ApplicationSettings)
+  * [Passing parameters to a script](PassingParameters)
+  * [Importing a module](ImportModule)
+  * [Session management](SessionManagement)
   * [UserManagement Users management and authentication]
   * [LocaLize Localisation (translations)]
   * [WriteHtml HTMLTags] (generate HTML from Python code)
