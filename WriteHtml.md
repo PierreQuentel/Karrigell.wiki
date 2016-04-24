@@ -89,34 +89,34 @@ sel.select(value=0)
 </tr>
 <tr>
 <td>
-```python
+<pre>
 sel = SELECT(name="foo").from_list(["one","two"])
 sel.select(content="two")
-```
+</pre>
 </td>
 <td>
-```python
+<pre>
 <SELECT name="foo">
 <OPTION value="0">one
 <OPTION value="1" SELECTED>two
 </SELECT>
-```
+</pre>
 </td>
 </tr>
 </table>
 
-= The RADIO and CHECKBOX classes =
+##The RADIO and CHECKBOX classes
 
-These classes are provided for the HTML INPUT tags of types radio and checkbox
+These classes are provided for the HTML INPUT tags of types radio and checkbox.
 
 The constructor is
 
 ###RADIO(_items,`[`values,`[**`attrs`]]`_)
 
-It builds a list of INPUT tags, one per item in the list *items*. Each INPUT tag has the attributes *attrs*
+It builds a list of INPUT tags, one per item in the list *items*. Each INPUT tag has the attributes *attrs*.
 
 If *values* is specified, it must be a list of the same size as *items*. Each INPUT tag value is taken from *values*
-If it is not specified, the value is the index in *items*
+If it is not specified, the value is the index in *items*.
 
 An instance of RADIO is an iterator on a list of tuples _(value,tag)_ where _value_ is the value in *items*, and _tag_ is the matching INPUT instance
 
@@ -124,9 +124,9 @@ Instances of RADIO and CHECKBOX support the method
 
 ###check(_value=arg_) _or_ check(_content=arg_)
 
-If the key is *value*, arg is an index (or a list of indices), the method checks the tag(s) at the given index or indices in *items*
+If the key is *value*, arg is an index (or a list of indices), the method checks the tag(s) at the given index or indices in *items*.
 
-If key is *content*, arg is a string (or a list of strings), the method checks the tag(s) whose value is the given string, or in the list of strings
+If key is *content*, arg is a string (or a list of strings), the method checks the tag(s) whose value is the given string, or in the list of strings.
 
 Examples
 <table>
@@ -136,41 +136,38 @@ Examples
 </tr>
 <tr>
 <td>
-```python
+<pre>
 r = RADIO(["one","two"],name="foo")
 r.check(value=0)
 for v,tag in r:
     print(v,tag)
-```
+</pre>
 </td>
 <td>
-```python
-one <input Type="radio" name="foo" value="0" checked>
+<pre>one <input Type="radio" name="foo" value="0" checked>
 two <input Type="radio" name="foo" value="1">
-```
+</pre>
 </td>
 </tr>
 <tr>
 <td>
-```python
+<pre>
 r = RADIO(["one","two"],[350,18],name="foo")
 r.check(content="two")
 for v,tag in r:
     print(v,tag)
-```
-</td>
+</pre></td>
 <td>
-```python
-one <input Type="radio" name="foo" value="350">
+<pre>one <input Type="radio" name="foo" value="350">
 two <input Type="radio" name="foo" value="18" checked>
-```
+</pre>
 </td>
 </tr>
 </table>
 
-= Editing a tag =
+#Editing a tag
 
-A tag can be manipulated in the same way as a DOM element
+A tag can be manipulated in the same way as a DOM element.
 
 It supports the dictionary interface to access the attributes. With the example above, you can add an attribute to the table :
 
