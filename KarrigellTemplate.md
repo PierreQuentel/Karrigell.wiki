@@ -7,7 +7,7 @@ KT is a simple template engine intended for use with Karrigell scripts. The goal
   * Support variable substitutions
   * Support the inclusion of other templates
 
-The general recommendation for using KT is to use templates to define the framework of the HTML pages. Where HTML needs to be created programatically, use HTMLTags (see WriteHtml) within the Python scripts to build blocks of HTML code. The resulting HTMLTags object can be passed to the KT render method for substitution in the template.
+The general recommendation for using KT is to use templates to define the framework of the HTML pages. Where HTML needs to be created programatically, use [HTMLTags](WriteHtml) within the Python scripts to build blocks of HTML code. The resulting HTMLTags object can be passed to the KT render method for substitution in the template.
 
 ##KT template language syntax
 
@@ -15,21 +15,25 @@ KT templates are saved as text files with a `.kt` extension. The language uses t
 
 ###Inclusion Tag
   * `@[template_url]`
-Include the template specified by template_url. URLs are processed in the same way they are processed in the `Import()` function (see ImportModule.) Relative paths are supported, and are relative to the parent template. Inclusions are processed recursively, so child templates can include other templates.
+
+Include the template specified by template_url. URLs are processed in the same way they are processed in the `Import()` function (see [Importing Modules](ImportModules).) Relative paths are supported, and are relative to the parent template. Inclusions are processed recursively, so child templates can include other templates.
 
 ###Substitution Tag
   * `$identifier`
   * `$object.attribute`
   * `$dictionary.key`
+
 Substitute an identifier with its value. Indentifiers can be either simple variable names, or can be objects or dictionaries. If dictionaries are used, the key must have the form of a valid python identifier.
 
 ###Translation Tag
   * `_[string to translate]`
+
 Translate the string using the standard Karrigell translation system (see LocaLize.) This is the equivalent of the `_()` function in python scripts.
 
 ###Combining Tags
   * `@[$identifier]`
   * `_[$identifier]`
+
 Inclusions can be controlled from the calling script by setting the value of identifier to a template URL. The $object.attribute and $dictionary.key styles can also be used. This gives a great deal of flexibility in how templates are included. For example, a master template can hold the basic design of a page, then different child templates included in it under the control of the calling script. If a $identifier is not defined, or is a False value, then no inclusion is performed. This allows an inclusion to be "turned-off" by the calling script.
 
 While `$identifiers` can be placed within translation tags, it is not recommended. It is better to perform translations in the calling script using the `_()` function.
