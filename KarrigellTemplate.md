@@ -55,7 +55,8 @@ kt = KT(translate_, encoding=ENCODING)
 ###Rendering templates
 The `KT` object has one method called `render`. The template to render is passed as the first argument. Values to be included in templates are passed to the script as named arguments:
 ```python
-   result = kt(template_url, var1=var1, var2=var2, data=dict, row=row, this=THIS, ...) 
+   result = kt(template_url, var1=var1, var2=var2, data=dict, 
+       row=row, this=THIS, ...) 
 ```
 The template URL points to the KT template file. KT uses the same rules as the Karrigell Import function uses to locate Python scripts.
 
