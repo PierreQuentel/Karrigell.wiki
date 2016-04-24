@@ -55,7 +55,7 @@ The data passed in the query string or request body is passed as arguments to th
 # Functions 
 
 ###KT()
- Returns an instance of the [KarrigellTemplate Templating system]
+ Returns an instance of the [Templating system](KarrigellTemplate)
 
 ###Session()
  Returns the session object. It is a Python object that is identified by a cookie called session_id. A script can set attributes to this object and retrieve this information in other pages by another call to _`Session()`_
@@ -76,12 +76,12 @@ The data passed in the query string or request body is passed as arguments to th
  Since the imported script is run in the "importing" script namespace, it means that all the values and functions of this namespace can be used in the imported script
 
 ###Login(), Logout(), User()
- Functions used by the built-in [UserManagement] user management system
+ Functions used by the built-in [user management system](UserManagement)
 
 # Exceptions 
 
-##=HTTP_REDIRECTION(_url_)=
+###HTTP_REDIRECTION(_url_)
  Raising this exception in a script results in an HTTP redirection (code 302) to the specified url
 
-##=HTTP_ERROR(_code`[`,message`]`_)=
+###HTTP_ERROR(_code`[`,message`]`_)
  Raising this exception sends the HTTP error code and message to the user. If no message is specified, the default message for this error code is used
