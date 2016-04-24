@@ -203,4 +203,4 @@ The programming style used by Karrigell is based on namespace : in the scripts, 
 
 This makes programming with Karrigell extremely straightforward, thus easy to code and to maintain
 
-In the next section we will write the code to manage the CD database
+In the [next section](ManagingDatabase) we will write the code to manage the CD database
