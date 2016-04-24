@@ -72,11 +72,11 @@ For convenience, the Python built-in `locals()` function can be assigned to a na
 ###Encoding management
 By default KT uses an encoding of UTF-8. This can be overridden when the KT object is instantiated:
 ```python
-kt = KT(encoding'utf-8')
+kt = KT(encoding='utf-8')
 ```
 If a specific template is encoded with another encoding, you can specify it with :
 ```python
-text = kt.render(template_file, encodingfoo)
+text = kt.render(template_file, encoding=foo)
 ```
 All the included urls in this template are also supposed to be encoded with this encoding. If some of them are encoded with a different encoding their encoding must be specified after the included template file name :
 ```python
