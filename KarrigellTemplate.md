@@ -28,7 +28,7 @@ Substitute an identifier with its value. Indentifiers can be either simple varia
 ###Translation Tag
   * `_[string to translate]`
 
-Translate the string using the standard Karrigell translation system (see LocaLize.) This is the equivalent of the `_()` function in python scripts.
+Translate the string using the standard Karrigell [translation system](LocaLize.) This is the equivalent of the `_()` function in python scripts.
 
 ###Combining Tags
   * `@[$identifier]`
