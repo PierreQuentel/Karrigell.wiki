@@ -17,19 +17,19 @@ The package also includes
   * [Passing parameters to a script](PassingParameters)
   * [Importing a module](ImportModule)
   * [Session management](SessionManagement)
-  * [UserManagement Users management and authentication]
-  * [LocaLize Localisation (translations)]
-  * [WriteHtml HTMLTags] (generate HTML from Python code)
-  * [KarrigellTemplate Karrigell templating engine]  
-  * [CgiMode Running with Apache - CGI mode]
-  * [WsgiMode Running with Apache - WSGI mode]
-  * [BuiltinServer Built-in web server options]
+  * [Users management and authentication](UserManagement)
+  * [Localisation (translations)](LocaLize)
+  * [HTMLTags (generate HTML from Python code)](WriteHtml)
+  * [Karrigell templating engine] (KarrigellTemplate)
+  * [Running with Apache - CGI mode](CgiMode)
+  * [Running with Apache - WSGI mode](WsgiMode)
+  * [Built-in web server options](BuiltinServer)
 * [HowTos HOWTOs]
-  * [PronounceKarrigell Pronounce Karrigell]
-  * [InstallIt Install the package]
-  * [RunHelloWorld Run the "Hello World" script]
-  * [UploadFiles Upload files]
-  * [ManageEncoding Manage encoding]
-  * [ManageCookies Set, read and erase cookies]
-  * [ControlAccess Use an application filter to control access to files/directories]
-  * [SmartUrl Manage "smart urls" with an application filter]
+  * [Pronounce Karrigell](PronounceKarrigell)
+  * [Install the package](InstallIt)
+  * [Run the "Hello World" script](RunHelloWorld)
+  * [Upload files](UploadFiles)
+  * [Manage encoding](ManageEncoding)
+  * [Set, read and erase cookies](ManageCookies)
+  * [Use an application filter to control access to files/directories](ControlAccess)
+  * [Manage "smart urls" with an application filter](SmartUrl)
