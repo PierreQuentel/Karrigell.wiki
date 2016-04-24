@@ -3,13 +3,13 @@ If you want to load a module in the Python standard distribution, or in a third-
 import some_module
 ```
 
-You might also want to import a module specifically designed for your web application. In this case you can't use <font face#"'Lucida Console',monospace" color"#606">import</font>, because of the algorithm used by the Python interpreter to find a module by its name : the interpreter searches for a module of the specified name in a list of folders, and you can't reliably modify this list to add your application folder, because in a multithreaded server you have no control on it
+You might also want to import a module specifically designed for your web application. In this case you can't use <font face#"'Lucida Console',monospace" color"#606">import</font>, because of the algorithm used by the Python interpreter to find a module by its name : the interpreter searches for a module of the specified name in a list of folders, and you can't reliably modify this list to add your application folder, because in a multithreaded server you have no control on it.
 
 So for this kind of module, you should use a different syntax :
 ```python
 mymodule = Import('mymodule.py')
 ```
 
-The argument of <font face#"'Lucida Console',monospace" color"#606">Import()</font> is the url for the module, it is resolved by the server as for all other urls
+The argument of _`Import()`_ is the url for the module, it is resolved by the server as for all other urls.
 
-An imported module can use all the built-in names defined by Karrigell : it can itself import other user-defined modules by <font face#"'Lucida Console',monospace" color"#606">Import()</font>, use the names in HTMLTags, the cookies received by the importing script, etc
+An imported module can use all the built-in names defined by Karrigell : it can itself import other user-defined modules by _`Import()`_, use the names in HTMLTags, the cookies received by the importing script, etc.
