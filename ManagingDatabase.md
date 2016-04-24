@@ -14,18 +14,17 @@ def read(filename):
     return records
 
 def save(records,filename):
-    out = open(filename,'w')
-    for items in records:
-        out.write('#'.join(items)+'\n')
-    out.close()
+    with open(filename,'w') as out:
+        for items in records:
+            out.write('#'.join(items)+'\n')
 ```
-When you import the module in a script you simply use its functions <font color="#333388" size="2"><b>read()</b></font> and <font color="#333388" size="2"><b>save()</b></font>. The information is stored in a list of tuples
+When you import the module in a script you simply use its functions _`read()`_ and _`save()`_. The information is stored in a list of tuples.
 
-For our CD collection application, the information will consist in only 2 values : the artist name and the CD title
+For our CD collection application, the information will consist in only 2 values : the artist name and the CD title.
 
-= Home page with the CD list =
+##Home page with the CD list
 
-We can now modify the <font color="#333388" size="2"><b>index()</b></font> function to print the list of CDs:
+We can now modify the _`index()`_ function to print the list of CDs:
 ```python
 counter = Import('counter.py')
 simpledb = Import('simpledb.py')
@@ -57,11 +56,11 @@ def index():
     body += P()+'%s visits' %counter.nb_visits()
     return body
 ```
-Notice that simpledb is imported at the module level, not inside the function <font color="#333388" size="2"><b>index()</b></font> : the names defined at module level are available in the functions, exactly like in ordinary Python scripts
+Notice that `simpledb` is imported at the module level, not inside the function _`index()`_ : the names defined at module level are available in the functions, exactly like in ordinary Python scripts.
 
-= Adding new CDs =
+##Adding new records
 
-For logged-in users there is a link to enter new CDs in the database. The href attribute of this link is new_cd, so we must write a function <font color="#333388" size="2"><b>new_cd()</b></font>
+For logged-in users there is a link to enter new CDs in the database. The href attribute of this link is "new_cd", so we must write a function _`new_cd()`_.
 
 This function will print a form to enter the CD artist and title, and submit the data to another function which will actually write the information in the database, then return to the home page
 
@@ -82,13 +81,13 @@ def insert_new_cd(artist,title):
     simpledb.save(cds,'mycds.db')
     raise HTTP_REDIRECTION("index")
 ```
-Add these functions to <font color="#106010" face="courier">index.py</font> and enter a couple of CDs in the database. Each time you are back to the home page you should see the collection growing
+Add these functions to _index.py_ and enter a couple of CDs in the database. Each time you are back to the home page you should see the collection growing.
 
-= Editing records =
+##Editing records
 
-Logged-in users should be able to edit the information about a CD : on the list they should see a link "Edit" sending them to a page where the information will be available for editing
+Logged-in users should be able to edit the information about a CD : on the list they should see a link "Edit" sending them to a page where the information will be available for editing.
 
-This requires that the information about the CD is carried from the home page to the edition page. For this we could append the information about the CD (artist + title) to the link, for instance : href = edit?artist=Beatles&title=Revolver ; but database engines usually provide record identifiers, that is, integers which identify the record
+This requires that the information about the CD is carried from the home page to the edition page. For this we could append the information about the CD (artist + title) to the link, for instance : `href = edit?artist=Beatles&title=Revolver` ; but database engines usually provide record identifiers, that is, integers which identify the record.
 
 In our simple database we can use the index of the item in the list as identifier, so that we can rewrite the code to print the CD collection this way :
 ```python
@@ -106,7 +105,7 @@ In our simple database we can use the index of the item in the list as identifie
     else:
         body += "No CD in the collection"        
 ```
-The function <font color="#333388" size="2"><b>edit()</b></font> will receive one argument called num. All arguments passed to functions in Karrigell Services are strings, so before using this argument num as the index in a list don't forget to convert it to an integer
+The function _`edit()`_ will receive one argument called `num`. All arguments passed to functions in Karrigell Services are strings, so before using this argument `num` as the index in a list don't forget to convert it to an integer :
 ```python
 def edit(rowid):
     cds = simpledb.read('mycds.db')
