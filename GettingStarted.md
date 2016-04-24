@@ -1,6 +1,6 @@
-= Installation =
+##Installation
 
-Clone the GIT repository, then open a console window and run <code>python setup.py install</code>
+Download the project [ZIP file](https://github.com/PierreQuentel/Karrigell/archive/master.zip), unpack it and in directory `trunk` run <code>python setup.py install</code>
 
 To test that everything works, go to the subdirectory <font color="#106010" face="courier">www</font> and run <code>python server.py</code>
 
@@ -24,7 +24,7 @@ Click on the link "Login". Since it's the first connection, no user has already 
 
 When this is done, the home page prints your login, and there is a link to a users management script
 
-= Introduction to scripts =
+##Introduction to scripts
 
 Karrigell scripts are pure Python scripts, run in a namespace prepared by the framework. Requests are managed by functions defined in the scripts : the url <i>`http://host/path/foo.py/bar`</i> is managed by the function bar of script <font color="#106010" face="courier">foo.py</font>
 
