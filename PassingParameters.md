@@ -70,9 +70,10 @@ def upload(src):
     return data
 ```
 
-The _`upload()`_ function receives an object with 2 attributes 
-  ** _`file`_ : a file-like object. Its methods _`read()`_ and _`readline()`_ return bytes
-  ** _`filename`_ : the name of the file
+The _`upload()`_ function receives an object with 2 attributes :
+
+  * _`file`_ : a file-like object. Its methods _`read()`_ and _`readline()`_ return bytes
+  * _`filename`_ : the name of the file
 
 In the example, the mimetype of the file is guessed using the Python built-in module mimetypes. It is used to set the content type of the returned data. The content of the file is read from the attribute file and sent as the return value of the function
 
