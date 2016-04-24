@@ -13,10 +13,8 @@ Karrigell.run(apps=[MyApp])
 to 
 
 ```python
-Karrigell.run(apps=[MyApp],port=8000)
+Karrigell.run(apps=[MyApp], port=8000)
 ```
-
-The server supports IPv6. To specify it, set the option <font color="#333388" size="2"><b>address_family</b></font> to <font color="#333388" size="2"><b>socket.AF_INET6</b></font>
 
 Once the server is started, type <i>`http://localhost`</i> in a browser (or <i>`http://localhost:8000`</i>). If all went well, a home page is displayed
 
