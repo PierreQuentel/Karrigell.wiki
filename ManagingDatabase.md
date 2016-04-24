@@ -126,9 +126,9 @@ def update_cd(rowid,artist,title):
     raise HTTP_REDIRECTION("index")
 ```
 
-= Removing records =
+##Removing records
 
-The final step is to enable deletion of CDs from the base : once again, edit the function <font color="#333388" size="2"><b>index()</b></font> like this
+The final step is to enable deletion of CDs from the base : once again, edit the function _`index()`_ like this
 ```python
     # table with all CDs
     cds = simpledb.read('mycds.db')
@@ -153,9 +153,9 @@ def remove(rowid):
     simpledb.save(cds,'mycds.db')
     raise HTTP_REDIRECTION("index")
 ```
-= Summary =
+##Summary
 
-We now have a complete application to manage our CD collection. The structure of the application in the script <font color="#106010" face="courier">index.py</font> is as clear as in any Python module :
+We now have a complete application to manage our CD collection. The structure of the application in the script _index.py_ is as clear as in any Python module :
 ```python
 counter = Import('counter.py')
 simpledb = Import('simpledb.py')
@@ -187,6 +187,6 @@ def update_cd(rowid,artist,title):
 def remove(rowid):
     ...
 ```
-Each function matches a page of the application. For the pages that receive user input, the fields are the arguments to the function (always as strings)
+Each function matches a page of the application. For the pages that receive user input, the fields are the arguments to the function (always as strings).
 
-Throughout this short presentation you see that all you need to know is Python and HTML. The package doesn't require any configuration, and for programmers Karrigell only provides a small set of additional built-in names
+Throughout this short presentation you see that all you need to know is Python and HTML. The package doesn't require any configuration, and for programmers Karrigell only provides a small set of additional built-in names.
