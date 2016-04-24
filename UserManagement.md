@@ -23,7 +23,7 @@ The login script can be customized, but the arguments of the _`login()`_ functio
 The functions available in scripts to manage users are :
 
 ###Login(_`[`role`[`,login_url`[,origin]]]`_)
- When the framework runs this function, it checks that if the user is already authenticated and has the required role (admin, edit or visit). If a user has the admin role, he also has the edit and visit role ; if it has the edit role, he also has the visit role
+ When the framework runs this function, it checks if the user is already authenticated and has the required role (admin, edit or visit). If a user has the admin role, he also has the edit and visit role ; if it has the edit role, he also has the visit role.
 
  If the user is not authenticated, or does not have the required role, a redirection to the specified _login_url_ described above is performed.
 
