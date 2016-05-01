@@ -189,4 +189,4 @@ def remove(rowid):
 ```
 Each function matches a page of the application. For the pages that receive user input, the fields are the arguments to the function (always as strings).
 
-Throughout this short presentation you see that all you need to know is Python and HTML. The package doesn't require any configuration, and for programmers Karrigell only provides a small set of additional built-in names.
+Throughout this short presentation you see that all you need to know is Python and HTML. The package doesn't require any configuration, and for developers Karrigell only provides a small set of additional built-in names.
