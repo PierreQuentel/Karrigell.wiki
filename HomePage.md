@@ -146,7 +146,7 @@ Note how the form is built : first the instance of FORM is created, with the att
 
 Also note that
   * you can freely add tag objects and strings
-  * for attributes that have the same name as a Python keyword, such as `type` or `class`, you must capitalize the attribute name to avoid syntax errors
+  * for attributes that have the same name as a Python keyword, such as `class`, you must capitalize the attribute name to avoid syntax errors
 
 The attribute "action" for the form is `check_login`. Again, this means that the function _`check_login()`_ in _index.py_ will be run.
 
